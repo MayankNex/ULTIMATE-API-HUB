@@ -148,6 +148,15 @@ Tools such as yt-dlp, Cobalt and gallery-dl are independent projects, not univer
 
 Garena does not document a generally available public Free Fire UID lookup API in this starter project. We do not fabricate endpoints or ask for game passwords, OTPs, cookies or login tokens.
 
+## A–Z API directory
+
+The repository includes a curated catalog of **140 API providers/services** across AI/ML, social media, cybersecurity, finance, maps, weather, games, media, education, science, government data, productivity, cloud, payments, communication and utilities.
+
+- [Browse the A–Z API directory](API_DIRECTORY.md)
+- [Machine-readable API catalog](api-database/apis.json)
+
+**Directory vs integration:** catalog inclusion does not mean an endpoint is already implemented or verified. The live backend integrations are the ones listed in the API endpoints table and `/api/catalog`. Directory-only providers still need implementation, credentials, provider approval where required, tests and live verification.
+
 ## Provider documentation
 
 - YouTube: https://developers.google.com/youtube/v3
