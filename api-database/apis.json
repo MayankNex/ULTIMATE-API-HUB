@@ -1,32 +1,1262 @@
 [
-  {"name":"YouTube Data API v3","category":"social-media","official":true,"auth":"Google API key / OAuth depending on operation","cost":"Quota-based; verify current terms","docs":"https://developers.google.com/youtube/v3"},
-  {"name":"Instagram Platform API","category":"social-media","official":true,"auth":"Meta OAuth access token and permissions","cost":"Platform access; verify eligibility and limits","docs":"https://developers.facebook.com/docs/instagram-platform/"},
-  {"name":"Facebook Graph API","category":"social-media","official":true,"auth":"Meta access token and permissions","cost":"Platform access; verify current limits","docs":"https://developers.facebook.com/docs/graph-api/"},
-  {"name":"TikTok for Developers","category":"social-media","official":true,"auth":"OAuth / approved scopes","cost":"Product-specific availability","docs":"https://developers.tiktok.com/"},
-  {"name":"X API","category":"social-media","official":true,"auth":"Bearer token / OAuth","cost":"Plan-dependent","docs":"https://developer.x.com/en/docs"},
-  {"name":"Reddit API","category":"social-media","official":true,"auth":"OAuth","cost":"Policy and rate limits apply","docs":"https://www.reddit.com/dev/api/"},
-  {"name":"Discord API","category":"social-media","official":true,"auth":"Bot token / OAuth2","cost":"Rate limits apply","docs":"https://discord.com/developers/docs/intro"},
-  {"name":"Telegram Bot API","category":"social-media","official":true,"auth":"Bot token","cost":"Free API; limits apply","docs":"https://core.telegram.org/bots/api"},
-  {"name":"yt-dlp","category":"media-downloading","official":false,"auth":"Varies by supported site; do not use private session credentials in shared code","cost":"Open source","docs":"https://github.com/yt-dlp/yt-dlp","type":"open-source tool"},
-  {"name":"Cobalt","category":"media-downloading","official":false,"auth":"Depends on deployment/instance","cost":"Open-source project; public instances may have limits","docs":"https://github.com/imputnet/cobalt","type":"open-source project"},
-  {"name":"gallery-dl","category":"media-downloading","official":false,"auth":"Varies by site","cost":"Open source","docs":"https://github.com/mikf/gallery-dl","type":"open-source tool"},
-  {"name":"Free Fire official resources","category":"gaming","official":true,"auth":"No general public player-lookup API documented here","cost":"Official game/support pages","docs":"https://ff.garena.com/","note":"Do not treat third-party UID lookup endpoints as official or guaranteed."},
-  {"name":"Garena Support","category":"gaming","official":true,"auth":"Web support","cost":"Free support portal","docs":"https://ffsupport.garena.com/"},
-  {"name":"RAWG Video Games Database","category":"gaming","official":true,"auth":"API key","cost":"Check current plan","docs":"https://rawg.io/apidocs"},
-  {"name":"IGDB API","category":"gaming","official":true,"auth":"Twitch OAuth client credentials","cost":"Check current terms","docs":"https://api-docs.igdb.com/"},
-  {"name":"Hugging Face","category":"ai-ml","official":true,"auth":"Token for gated/rate-limited features","cost":"Free and paid options","docs":"https://huggingface.co/docs"},
-  {"name":"Google Gemini API","category":"ai-ml","official":true,"auth":"API key","cost":"Free/paid tiers vary by model and region","docs":"https://ai.google.dev/gemini-api/docs"},
-  {"name":"OpenAI API","category":"ai-ml","official":true,"auth":"API key","cost":"Paid usage; check pricing","docs":"https://platform.openai.com/docs"},
-  {"name":"NVD API","category":"cybersecurity","official":true,"auth":"API key recommended for higher limits","cost":"Free; rate limits apply","docs":"https://nvd.nist.gov/developers/vulnerabilities"},
-  {"name":"CISA KEV Catalog","category":"cybersecurity","official":true,"auth":"No key for public catalog download","cost":"Free","docs":"https://www.cisa.gov/known-exploited-vulnerabilities-catalog"},
-  {"name":"URLhaus API","category":"cybersecurity","official":true,"auth":"Follow project usage/auth guidance","cost":"Free for supported use","docs":"https://urlhaus.abuse.ch/api/"},
-  {"name":"VirusTotal API","category":"cybersecurity","official":true,"auth":"API key","cost":"Plan and usage restrictions apply","docs":"https://docs.virustotal.com/reference/overview"},
-  {"name":"AbuseIPDB API","category":"cybersecurity","official":true,"auth":"API key","cost":"Free and paid tiers; check limits","docs":"https://docs.abuseipdb.com/"},
-  {"name":"Open-Meteo","category":"weather","official":true,"auth":"No key for eligible non-commercial use; see terms","cost":"Free tier / commercial terms","docs":"https://open-meteo.com/en/docs"},
-  {"name":"OpenStreetMap API","category":"maps","official":true,"auth":"No API key for basic API; usage policy applies","cost":"Free subject to policy","docs":"https://wiki.openstreetmap.org/wiki/API"},
-  {"name":"Frankfurter","category":"finance","official":true,"auth":"No key for public API","cost":"Free","docs":"https://www.frankfurter.app/docs/"},
-  {"name":"NewsAPI","category":"news","official":true,"auth":"API key","cost":"Free developer and paid plans; restrictions apply","docs":"https://newsapi.org/docs"},
-  {"name":"Spotify Web API","category":"music","official":true,"auth":"OAuth 2.0","cost":"Developer access subject to current policy","docs":"https://developer.spotify.com/documentation/web-api"},
-  {"name":"Open Library API","category":"education","official":true,"auth":"No key for public endpoints","cost":"Free; usage policy applies","docs":"https://openlibrary.org/developers/api"},
-  {"name":"GitHub REST API","category":"developer-tools","official":true,"auth":"Unauthenticated or token for higher limits/private resources","cost":"Free with rate limits","docs":"https://docs.github.com/en/rest"}
+  {
+    "name": "Open-Meteo",
+    "category": "weather",
+    "official": true,
+    "auth": "No key for eligible use",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://open-meteo.com/en/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "WeatherAPI",
+    "category": "weather",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.weatherapi.com/docs/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Visual Crossing Weather",
+    "category": "weather",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.visualcrossing.com/resources/documentation/weather-api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Tomorrow.io",
+    "category": "weather",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.tomorrow.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "OpenWeather",
+    "category": "weather",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://openweathermap.org/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Frankfurter",
+    "category": "finance",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.frankfurter.app/docs/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "ExchangeRate-API",
+    "category": "finance",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.exchangerate-api.com/docs/overview",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "CoinGecko",
+    "category": "finance-crypto",
+    "official": true,
+    "auth": "Demo key / plan-dependent",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.coingecko.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "CoinCap",
+    "category": "finance-crypto",
+    "official": true,
+    "auth": "Public access limits",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.coincap.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Alpha Vantage",
+    "category": "finance",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.alphavantage.co/documentation/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Twelve Data",
+    "category": "finance",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://twelvedata.com/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Polygon.io",
+    "category": "finance",
+    "official": true,
+    "auth": "API key / plan",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://polygon.io/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Finnhub",
+    "category": "finance",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://finnhub.io/docs/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "SEC EDGAR",
+    "category": "finance",
+    "official": true,
+    "auth": "No key; fair-access policy",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.sec.gov/edgar/sec-api-documentation",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "OpenStreetMap Nominatim",
+    "category": "maps",
+    "official": true,
+    "auth": "No key; strict usage policy",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://nominatim.org/release-docs/latest/api/Overview/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "OpenStreetMap Overpass",
+    "category": "maps",
+    "official": true,
+    "auth": "No key; public instance limits",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "MapTiler",
+    "category": "maps",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.maptiler.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Mapbox",
+    "category": "maps",
+    "official": true,
+    "auth": "Access token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.mapbox.com/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Google Maps Platform",
+    "category": "maps",
+    "official": true,
+    "auth": "API key + billing",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.google.com/maps/documentation",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Geoapify",
+    "category": "maps",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://apidocs.geoapify.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "ipify",
+    "category": "network-utilities",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.ipify.org/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "ipapi",
+    "category": "network-utilities",
+    "official": true,
+    "auth": "Free/paid limits",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://ipapi.co/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Abstract IP Geolocation",
+    "category": "network-utilities",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.abstractapi.com/ip-geolocation-api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "DNS over HTTPS (Cloudflare)",
+    "category": "network-utilities",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Google Safe Browsing",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.google.com/safe-browsing",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "URLhaus",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "Auth/usage rules apply",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://urlhaus.abuse.ch/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "ThreatFox",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "Auth/usage rules apply",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://threatfox.abuse.ch/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "MalwareBazaar",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "Auth/usage rules apply",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://bazaar.abuse.ch/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "CISA KEV",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "NVD CVE",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "Optional API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://nvd.nist.gov/developers/vulnerabilities",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "CVE Services",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "Public data access",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.cve.org/ResourcesSupport/AllResources/CveServices",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Shodan",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developer.shodan.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Censys",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "API credentials",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.censys.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "VirusTotal",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "API key; strict quotas",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.virustotal.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "AbuseIPDB",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.abuseipdb.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "GreyNoise",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "API key / community access",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.greynoise.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Have I Been Pwned",
+    "category": "cybersecurity",
+    "official": true,
+    "auth": "API key for most API access",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://haveibeenpwned.com/API/v3",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "GitHub REST",
+    "category": "developer-tools",
+    "official": true,
+    "auth": "Optional token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.github.com/en/rest",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "GitLab REST",
+    "category": "developer-tools",
+    "official": true,
+    "auth": "Optional access token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.gitlab.com/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Bitbucket Cloud",
+    "category": "developer-tools",
+    "official": true,
+    "auth": "OAuth / app password",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developer.atlassian.com/cloud/bitbucket/rest/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "npm Registry",
+    "category": "developer-tools",
+    "official": true,
+    "auth": "No key for public packages",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://github.com/npm/registry",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "PyPI JSON API",
+    "category": "developer-tools",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.pypi.org/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Hugging Face",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "Token for gated/rate-limited models",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://huggingface.co/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Google Gemini",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://ai.google.dev/gemini-api/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "OpenAI",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "API key; paid usage",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://platform.openai.com/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Anthropic Claude",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "API key; paid usage",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.anthropic.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Groq",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "API key; plan limits",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://console.groq.com/docs/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Cohere",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.cohere.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Mistral AI",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.mistral.ai/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Ollama",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "Local service; no cloud key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://github.com/ollama/ollama/blob/main/docs/api.md",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Replicate",
+    "category": "ai-ml",
+    "official": true,
+    "auth": "API token; usage billing",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://replicate.com/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "DeepL",
+    "category": "translation",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.deepl.com/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "LibreTranslate",
+    "category": "translation",
+    "official": true,
+    "auth": "Public instance or self-host",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.libretranslate.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "MyMemory Translation",
+    "category": "translation",
+    "official": true,
+    "auth": "No key for limited usage",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://mymemory.translated.net/doc/spec.php",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "YouTube Data API",
+    "category": "social-media",
+    "official": true,
+    "auth": "Google API key / OAuth",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.google.com/youtube/v3",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Instagram Graph",
+    "category": "social-media",
+    "official": true,
+    "auth": "Meta OAuth + approved permissions",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.facebook.com/docs/instagram-platform/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Facebook Graph",
+    "category": "social-media",
+    "official": true,
+    "auth": "Meta OAuth + permissions",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.facebook.com/docs/graph-api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "TikTok for Developers",
+    "category": "social-media",
+    "official": true,
+    "auth": "OAuth + product approval/scopes",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.tiktok.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "X API",
+    "category": "social-media",
+    "official": true,
+    "auth": "Bearer token / OAuth; plan-dependent",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developer.x.com/en/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Reddit API",
+    "category": "social-media",
+    "official": true,
+    "auth": "OAuth app",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.reddit.com/dev/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Discord API",
+    "category": "social-media",
+    "official": true,
+    "auth": "Bot token / OAuth2",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://discord.com/developers/docs/intro",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Telegram Bot API",
+    "category": "social-media",
+    "official": true,
+    "auth": "Bot token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://core.telegram.org/bots/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Twitch Helix",
+    "category": "social-media-streaming",
+    "official": true,
+    "auth": "Client ID + OAuth token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://dev.twitch.tv/docs/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Spotify Web API",
+    "category": "music",
+    "official": true,
+    "auth": "OAuth 2.0",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developer.spotify.com/documentation/web-api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Deezer API",
+    "category": "music",
+    "official": true,
+    "auth": "App access; availability varies",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.deezer.com/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Last.fm API",
+    "category": "music",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.last.fm/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "MusicBrainz",
+    "category": "music",
+    "official": true,
+    "auth": "No key; identify User-Agent",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://musicbrainz.org/doc/MusicBrainz_API",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "TMDB",
+    "category": "movies-tv",
+    "official": true,
+    "auth": "API key / bearer token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developer.themoviedb.org/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "OMDb",
+    "category": "movies-tv",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.omdbapi.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "TVmaze",
+    "category": "movies-tv",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.tvmaze.com/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "AniList GraphQL",
+    "category": "anime-manga",
+    "official": true,
+    "auth": "No key for public data; OAuth for user data",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.anilist.co/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Jikan",
+    "category": "anime-manga",
+    "official": true,
+    "auth": "No key; rate limits",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.api.jikan.moe/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Kitsu",
+    "category": "anime-manga",
+    "official": true,
+    "auth": "No key for public data",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://kitsu.docs.apiary.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "RAWG",
+    "category": "gaming",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://rawg.io/apidocs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "IGDB",
+    "category": "gaming",
+    "official": true,
+    "auth": "Twitch OAuth",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://api-docs.igdb.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Steam Web API",
+    "category": "gaming",
+    "official": true,
+    "auth": "API key for many methods",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://steamcommunity.com/dev",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "PokéAPI",
+    "category": "gaming",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://pokeapi.co/docs/v2",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Open Library",
+    "category": "books-education",
+    "official": true,
+    "auth": "No key; usage policy",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://openlibrary.org/developers/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Google Books",
+    "category": "books-education",
+    "official": true,
+    "auth": "API key recommended",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.google.com/books",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Crossref",
+    "category": "books-education",
+    "official": true,
+    "auth": "No key; polite User-Agent recommended",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://api.crossref.org/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "OpenAlex",
+    "category": "books-education",
+    "official": true,
+    "auth": "No key; mailto recommended",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.openalex.org/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Wikimedia REST",
+    "category": "knowledge",
+    "official": true,
+    "auth": "No key; user-agent policy",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.mediawiki.org/wiki/API:REST_API",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Wikipedia Action API",
+    "category": "knowledge",
+    "official": true,
+    "auth": "No key; user-agent policy",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.mediawiki.org/wiki/API:Main_page",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "NewsAPI",
+    "category": "news",
+    "official": true,
+    "auth": "API key; plan restrictions",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://newsapi.org/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "GNews",
+    "category": "news",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://gnews.io/docs/v4",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Guardian Open Platform",
+    "category": "news",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://open-platform.theguardian.com/documentation/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Hacker News Firebase",
+    "category": "news-tech",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://github.com/HackerNews/API",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "NASA APIs",
+    "category": "science-space",
+    "official": true,
+    "auth": "API key; DEMO_KEY limited",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://api.nasa.gov/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "USGS Earthquake API",
+    "category": "science",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "OpenAQ",
+    "category": "science-environment",
+    "official": true,
+    "auth": "API key may be required",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.openaq.org/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "GBIF",
+    "category": "science-biodiversity",
+    "official": true,
+    "auth": "No key for public occurrence data",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://techdocs.gbif.org/en/openapi/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "World Bank Indicators",
+    "category": "government-data",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "REST Countries",
+    "category": "government-data",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://restcountries.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Data.gov.in",
+    "category": "government-data-india",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.data.gov.in/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Open Government Data India",
+    "category": "government-data-india",
+    "official": true,
+    "auth": "API key / dataset terms",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://data.gov.in/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "JSONPlaceholder",
+    "category": "testing",
+    "official": true,
+    "auth": "No key; demo data",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://jsonplaceholder.typicode.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "ReqRes",
+    "category": "testing",
+    "official": true,
+    "auth": "No key or plan-dependent access",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://reqres.in/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "httpbin",
+    "category": "testing",
+    "official": true,
+    "auth": "No key; public service limits",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://httpbin.org/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Postman Echo",
+    "category": "testing",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.postman-echo.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Pexels",
+    "category": "images-media",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.pexels.com/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Unsplash",
+    "category": "images-media",
+    "official": true,
+    "auth": "Access key; usage guidelines",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://unsplash.com/documentation",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Pixabay",
+    "category": "images-media",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://pixabay.com/api/docs/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Giphy",
+    "category": "images-media",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.giphy.com/docs/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Tenor",
+    "category": "images-media",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.google.com/tenor",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Cloudinary",
+    "category": "images-media",
+    "official": true,
+    "auth": "Cloud name + credentials",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://cloudinary.com/documentation",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Imgur",
+    "category": "images-media",
+    "official": true,
+    "auth": "OAuth client credentials",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://apidocs.imgur.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Google Calendar",
+    "category": "productivity",
+    "official": true,
+    "auth": "OAuth 2.0",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.google.com/calendar/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Notion",
+    "category": "productivity",
+    "official": true,
+    "auth": "Integration token / OAuth",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.notion.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Trello",
+    "category": "productivity",
+    "official": true,
+    "auth": "API key + token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developer.atlassian.com/cloud/trello/rest/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Slack",
+    "category": "productivity",
+    "official": true,
+    "auth": "OAuth bot/user token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://api.slack.com/web",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Microsoft Graph",
+    "category": "productivity",
+    "official": true,
+    "auth": "OAuth app registration",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://learn.microsoft.com/graph/overview",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "SendGrid",
+    "category": "communication",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.twilio.com/docs/sendgrid/api-reference",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Twilio",
+    "category": "communication",
+    "official": true,
+    "auth": "Account credentials; paid usage",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.twilio.com/docs/usage/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Mailgun",
+    "category": "communication",
+    "official": true,
+    "auth": "API key; paid/limited plans",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://documentation.mailgun.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Resend",
+    "category": "communication",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://resend.com/docs/api-reference/introduction",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Stripe",
+    "category": "payments",
+    "official": true,
+    "auth": "Secret key; test/live modes",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.stripe.com/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Razorpay",
+    "category": "payments-india",
+    "official": true,
+    "auth": "Key ID + secret; account approval",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://razorpay.com/docs/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "PayPal",
+    "category": "payments",
+    "official": true,
+    "auth": "OAuth client credentials",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developer.paypal.com/api/rest/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Firebase",
+    "category": "cloud-platform",
+    "official": true,
+    "auth": "Project config + security rules",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://firebase.google.com/docs/reference",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Supabase",
+    "category": "cloud-platform",
+    "official": true,
+    "auth": "Project URL + anon/service key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://supabase.com/docs",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Cloudflare",
+    "category": "cloud-platform",
+    "official": true,
+    "auth": "API token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://developers.cloudflare.com/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Render",
+    "category": "cloud-platform",
+    "official": true,
+    "auth": "API key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://api-docs.render.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Vercel",
+    "category": "cloud-platform",
+    "official": true,
+    "auth": "Access token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://vercel.com/docs/rest-api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Docker Hub",
+    "category": "cloud-platform",
+    "official": true,
+    "auth": "Access token for authenticated endpoints",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://docs.docker.com/reference/api/hub/latest/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Kaggle",
+    "category": "data-science",
+    "official": true,
+    "auth": "API token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.kaggle.com/docs/api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Hugging Face Datasets",
+    "category": "data-science",
+    "official": true,
+    "auth": "Optional token",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://huggingface.co/docs/datasets-server",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Open-Meteo Air Quality",
+    "category": "environment",
+    "official": true,
+    "auth": "No key for eligible use",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://open-meteo.com/en/docs/air-quality-api",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Frankfurter",
+    "category": "currency",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.frankfurter.app/docs/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "ExchangeRate Host",
+    "category": "currency",
+    "official": true,
+    "auth": "API key / plan",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://exchangerate.host/documentation/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "QRServer",
+    "category": "utilities",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://goqr.me/api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "ipify",
+    "category": "utilities",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://www.ipify.org/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Agify",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://agify.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Genderize",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key; limited",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://genderize.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Nationalize",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key; limited",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://nationalize.io/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Advice Slip",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://api.adviceslip.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "JokeAPI",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://sv443.net/jokeapi/v2/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Dog CEO",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://dog.ceo/dog-api/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "The Cat API",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "API key for higher limits",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://thecatapi.com/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "Random User",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://randomuser.me/",
+    "availability": "directory-only-unless-listed-as-integrated"
+  },
+  {
+    "name": "PokéAPI",
+    "category": "utilities-fun",
+    "official": true,
+    "auth": "No key",
+    "cost": "Check provider terms, quotas, regional availability and current pricing",
+    "docs": "https://pokeapi.co/docs/v2",
+    "availability": "directory-only-unless-listed-as-integrated"
+  }
 ]
