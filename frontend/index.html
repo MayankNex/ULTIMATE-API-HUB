@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d1d"><title>ULTIMATE API HUB</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand">✦ ULTIMATE <span>API HUB</span></div><p>One dashboard. Real API integrations.</p></header><main>
+<section class="config"><label for="base">Backend URL</label><div class="inline"><input id="base" value="http://127.0.0.1:8000"><button id="save">Connect</button></div><small>API keys stay on the backend. Never paste secrets into this website.</small></section>
+<section class="grid">
+<article><h2>🌦 Weather</h2><p>Current weather by coordinates.</p><input id="lat" type="number" value="25.5941" step="any"><input id="lon" type="number" value="85.1376" step="any"><button data-action="weather">Get weather</button></article>
+<article><h2>💱 Currency</h2><p>Latest reference exchange rate.</p><input id="baseCurrency" value="USD" maxlength="3"><input id="symbols" value="INR" maxlength="3"><button data-action="currency">Convert</button></article>
+<article><h2>📚 Books</h2><p>Search Open Library.</p><input id="bookQuery" value="science"><button data-action="books">Search books</button></article>
+<article><h2>🐙 GitHub user</h2><p>Look up a public profile.</p><input id="githubUser" value="torvalds"><button data-action="github">Find user</button></article>
+<article><h2>🎬 YouTube</h2><p>Requires YOUTUBE_API_KEY on backend.</p><input id="youtubeQuery" value="Python tutorial"><button data-action="youtube">Search videos</button></article>
+<article><h2>🎧 Spotify</h2><p>Requires Spotify client credentials.</p><input id="spotifyQuery" value="lofi"><button data-action="spotify">Search tracks</button></article>
+<article><h2>📰 News</h2><p>Requires NEWSAPI_KEY.</p><input id="newsQuery" value="technology"><button data-action="news">Search news</button></article>
+<article><h2>🛡 VirusTotal</h2><p>Requires VIRUSTOTAL_API_KEY.</p><input id="vtUrl" value="https://example.com"><button data-action="virustotal">Check URL</button></article>
+<article><h2>🌐 Public IP</h2><p>Get this server's outbound public IP.</p><button data-action="ip">Get IP</button></article></section>
+<section class="output"><div class="out-head"><h2>Response</h2><button id="clear" class="secondary">Clear</button></div><pre id="result">Connect to your backend, then choose an API.</pre></section></main><footer>Use provider APIs responsibly. Quotas, permissions and pricing apply.</footer><script src="/app.js"></script></body></html>
