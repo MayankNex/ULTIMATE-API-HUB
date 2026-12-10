@@ -1,6 +1,6 @@
-# 🌐 ULTIMATE API HUB
+# 🌐 ULTIMATE API HUB v2.0
 
-A full-stack API dashboard and Python client for real public APIs and official provider integrations.
+A full-stack API dashboard, fixed-endpoint testing playground, configuration-status view, and Python client for public APIs and official provider integrations.
 
 **Stack:** FastAPI backend · HTML/CSS/JavaScript dashboard · Python SDK · pytest tests.
 
@@ -15,6 +15,7 @@ A full-stack API dashboard and Python client for real public APIs and official p
 - Open Library book search
 - GitHub public user profiles
 - JSONPlaceholder demo posts
+- NVD CVE database search (NIST public API; optional API key)
 
 ### Working after adding your own provider credentials
 - YouTube video search
@@ -81,6 +82,7 @@ Open:
 - Interactive API docs: http://127.0.0.1:8000/docs
 - Health: http://127.0.0.1:8000/health
 - Catalog: http://127.0.0.1:8000/api/catalog
+- Credential configuration status: http://127.0.0.1:8000/api/status
 
 ### 5. Run tests
 
@@ -90,7 +92,7 @@ pytest
 
 Tests validate health, catalog shape, input validation and missing-key behavior. Provider calls require internet access and are not run in unit tests.
 
-## Python SDK
+## Dashboard v2.0\n\n- Search the integration catalog and filter by Social, AI, Cybersecurity, and Other.\n- Configuration status labels distinguish free/no-key integrations, missing credentials, and configured credentials. This is **not** a live uptime monitor and does not verify that upstream calls will succeed.\n- The playground selects from a fixed list of this project's endpoints; it does not fetch arbitrary URLs.\n\n## Python SDK
 
 ```python
 from sdk.ultimate_api_hub import APIHub
@@ -118,6 +120,7 @@ print(hub.github_user("torvalds"))
 | POST /api/ai/openai | OpenAI key | Responses API text generation |
 | POST /api/ai/huggingface?model=owner/model | Hugging Face token | Model inference |
 | GET /api/security/shodan/host/{ip} | Shodan key | Host information lookup |
+| GET /api/security/nvd/cves?keyword=OpenSSL | None (optional NVD key) | NIST vulnerability search |
 | GET /api/news?q=technology | NewsAPI key | News search |
 | GET /api/games/search?q=minecraft | RAWG key | Game search |
 | GET /api/security/virustotal/url?url=https://example.com | VirusTotal key | URL report lookup |
