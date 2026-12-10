@@ -89,6 +89,9 @@ async def catalog():
             {"id": "x", "name": "X API", "env": "X_BEARER_TOKEN", "endpoint": "/api/x/search?q=python"},
             {"id": "spotify", "name": "Spotify Web API", "env": "SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET", "endpoint": "/api/spotify/search?q=lofi"},
             {"id": "gemini", "name": "Google Gemini", "env": "GEMINI_API_KEY", "endpoint": "POST /api/ai/generate"},
+            {"id": "openai", "name": "OpenAI", "env": "OPENAI_API_KEY", "endpoint": "POST /api/ai/openai"},
+            {"id": "huggingface", "name": "Hugging Face Inference", "env": "HUGGINGFACE_TOKEN", "endpoint": "POST /api/ai/huggingface?model=..."},
+            {"id": "shodan", "name": "Shodan", "env": "SHODAN_API_KEY", "endpoint": "/api/security/shodan/host/8.8.8.8"},
             {"id": "news", "name": "NewsAPI", "env": "NEWSAPI_KEY", "endpoint": "/api/news?q=technology"},
             {"id": "virustotal", "name": "VirusTotal", "env": "VIRUSTOTAL_API_KEY", "endpoint": "/api/security/virustotal/url"},
             {"id": "abuseipdb", "name": "AbuseIPDB", "env": "ABUSEIPDB_API_KEY", "endpoint": "/api/security/abuseipdb/check?ip=8.8.8.8"},
@@ -176,6 +179,23 @@ async def ai_generate(body: GenerateRequest):
         params={"key": key}, json={"contents": [{"parts": [{"text": body.prompt}]}]})
 
 
+@app.post("/api/ai/openai")
+async def openai_generate(body: GenerateRequest):
+    key = need_env("OPENAI_API_KEY")
+    return await request_json("POST", "https://api.openai.com/v1/responses",
+        headers={"Authorization": f"Bearer {key}"},
+        json={"model": os.getenv("OPENAI_MODEL", "gpt-4.1-mini"), "input": body.prompt})
+
+
+@app.post("/api/ai/huggingface")
+async def huggingface_inference(body: GenerateRequest, model: str = Query(..., min_length=3, max_length=180)):
+    token = need_env("HUGGINGFACE_TOKEN")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", model):
+        raise HTTPException(400, detail="Model must use the owner/model format.")
+    return await request_json("POST", f"https://router.huggingface.co/hf-inference/models/{quote(model, safe='/')}",
+        headers={"Authorization": f"Bearer {token}"}, json={"inputs": body.prompt})
+
+
 @app.get("/api/news")
 async def news(q: str = Query("technology", min_length=1, max_length=100)):
     key = need_env("NEWSAPI_KEY")
@@ -201,6 +221,14 @@ async def abuseipdb_check(ip: str = Query(..., min_length=3, max_length=45)):
     key = need_env("ABUSEIPDB_API_KEY")
     return await request_json("GET", "https://api.abuseipdb.com/api/v2/check",
         params={"ipAddress": ip, "maxAgeInDays": 90}, headers={"Key": key, "Accept": "application/json"})
+
+
+@app.get("/api/security/shodan/host/{ip}")
+async def shodan_host(ip: str):
+    key = need_env("SHODAN_API_KEY")
+    if not re.fullmatch(r"[0-9a-fA-F:.]{3,45}", ip):
+        raise HTTPException(400, detail="Invalid IP address format.")
+    return await request_json("GET", f"https://api.shodan.io/shodan/host/{quote(ip)}", params={"key": key})
 
 
 @app.get("/api/instagram/me")
