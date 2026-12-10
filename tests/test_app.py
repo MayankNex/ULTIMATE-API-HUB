@@ -10,3 +10,10 @@ def test_bad_github_username(): assert client.get('/api/github/user/not a valid 
 def test_missing_key(monkeypatch):
  monkeypatch.delenv('YOUTUBE_API_KEY',raising=False); r=client.get('/api/youtube/search?q=python'); assert r.status_code==503 and 'YOUTUBE_API_KEY' in r.json()['detail']
 def test_empty_prompt(): assert client.post('/api/ai/generate',json={'prompt':''}).status_code==422
+
+def test_api_status_shape():
+ data=client.get('/api/status').json()
+ assert data['kind']=='configuration_status_not_live_uptime'
+ assert any(x['id']=='nvd' and x['status']=='ready' for x in data['providers'])
+def test_nvd_requires_keyword():
+ assert client.get('/api/security/nvd/cves').status_code==422
