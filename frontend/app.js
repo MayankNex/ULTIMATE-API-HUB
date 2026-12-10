@@ -24,7 +24,7 @@ const API_LIST=[
 {id:"news",name:"NewsAPI",category:"Other",desc:"Search current news articles.",path:"news"},
 {id:"rawg",name:"RAWG Games",category:"Other",desc:"Search video game metadata.",path:"rawg"}
 ];
-let base=localStorage.getItem("apiBase")||$("base").value,category="All";
+let base=localStorage.getItem("apiBase")||window.location.origin,category="All";
 $("base").value=base;
 function show(data){$("result").textContent=typeof data==="string"?data:JSON.stringify(data,null,2)}
 async function request(path,options={}){show("Loading…");try{const r=await fetch(base+path,options);let data;try{data=await r.json()}catch{data={error:"The server returned a non-JSON response."}}if(!r.ok)throw new Error(data.detail||data.error||"Request failed");show(data);return data}catch(e){show({error:e.message,tip:"Check backend URL, server status and provider credentials."});return null}}
