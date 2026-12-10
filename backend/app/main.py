@@ -19,7 +19,7 @@ TIMEOUT = httpx.Timeout(20.0, connect=8.0)
 USER_AGENT = "ultimate-api-hub/1.0 (https://github.com/MayankNex/ULTIMATE-API-HUB)"
 FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
 
-app = FastAPI(title=APP_NAME, version="1.0.0", description="A secure multi-provider API hub.")
+app = FastAPI(title=APP_NAME, version="2.0.0", description="A secure multi-provider API hub.")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[x.strip() for x in os.getenv("CORS_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000").split(",") if x.strip()],
@@ -280,3 +280,59 @@ async def reddit_search(q: str = Query(..., min_length=1, max_length=100)):
 
 
 # No arbitrary URL fetch/download proxy: that pattern can enable SSRF and access-control abuse.
+
+
+# Configuration status only: this does not claim that an upstream provider is online.
+PROVIDER_STATUS = [
+    {"id":"youtube","name":"YouTube","category":"Social","env":["YOUTUBE_API_KEY"],"mode":"key"},
+    {"id":"instagram","name":"Instagram","category":"Social","env":["META_ACCESS_TOKEN","INSTAGRAM_USER_ID"],"mode":"approval"},
+    {"id":"facebook","name":"Facebook","category":"Social","env":["META_ACCESS_TOKEN"],"mode":"approval"},
+    {"id":"tiktok","name":"TikTok","category":"Social","env":["TIKTOK_ACCESS_TOKEN"],"mode":"approval"},
+    {"id":"reddit","name":"Reddit","category":"Social","env":["REDDIT_CLIENT_ID","REDDIT_CLIENT_SECRET"],"mode":"key"},
+    {"id":"x","name":"X","category":"Social","env":["X_BEARER_TOKEN"],"mode":"key"},
+    {"id":"discord","name":"Discord","category":"Social","env":["DISCORD_BOT_TOKEN"],"mode":"approval"},
+    {"id":"telegram","name":"Telegram","category":"Social","env":["TELEGRAM_BOT_TOKEN"],"mode":"approval"},
+    {"id":"gemini","name":"Gemini","category":"AI","env":["GEMINI_API_KEY"],"mode":"key"},
+    {"id":"openai","name":"OpenAI","category":"AI","env":["OPENAI_API_KEY"],"mode":"key"},
+    {"id":"huggingface","name":"Hugging Face","category":"AI","env":["HUGGINGFACE_TOKEN"],"mode":"key"},
+    {"id":"virustotal","name":"VirusTotal","category":"Cybersecurity","env":["VIRUSTOTAL_API_KEY"],"mode":"key"},
+    {"id":"abuseipdb","name":"AbuseIPDB","category":"Cybersecurity","env":["ABUSEIPDB_API_KEY"],"mode":"key"},
+    {"id":"shodan","name":"Shodan","category":"Cybersecurity","env":["SHODAN_API_KEY"],"mode":"key"},
+    {"id":"nvd","name":"NVD CVE","category":"Cybersecurity","env":[],"mode":"free"},
+    {"id":"spotify","name":"Spotify","category":"Other","env":["SPOTIFY_CLIENT_ID","SPOTIFY_CLIENT_SECRET"],"mode":"key"},
+    {"id":"newsapi","name":"NewsAPI","category":"Other","env":["NEWSAPI_KEY"],"mode":"key"},
+    {"id":"rawg","name":"RAWG","category":"Other","env":["RAWG_API_KEY"],"mode":"key"},
+    {"id":"open-meteo","name":"Open-Meteo","category":"Other","env":[],"mode":"free"},
+    {"id":"github","name":"GitHub","category":"Other","env":[],"mode":"free"},
+    {"id":"open-library","name":"Open Library","category":"Other","env":[],"mode":"free"},
+    {"id":"frankfurter","name":"Frankfurter","category":"Other","env":[],"mode":"free"},
+]
+@app.get("/api/status")
+async def api_status():
+    items = []
+    for provider in PROVIDER_STATUS:
+        missing = [key for key in provider["env"] if not os.getenv(key, "").strip()]
+        if provider["mode"] == "free":
+            state = "ready"
+            message = "No key required"
+        elif missing:
+            state = "needs_credentials"
+            message = "Missing: " + ", ".join(missing)
+        elif provider["mode"] == "approval":
+            state = "configured_check_permissions"
+            message = "Credentials found; provider approval and scopes may still be required"
+        else:
+            state = "configured"
+            message = "Credentials found; upstream availability not tested"
+        items.append({"id":provider["id"],"name":provider["name"],"category":provider["category"],"status":state,"message":message})
+    return {"kind":"configuration_status_not_live_uptime","providers":items}
+
+
+@app.get("/api/security/nvd/cves")
+async def nvd_cves(keyword: str = Query(..., min_length=2, max_length=120), results_per_page: int = Query(10, ge=1, le=50)):
+    headers = {}
+    api_key = os.getenv("NVD_API_KEY", "").strip()
+    if api_key:
+        headers["apiKey"] = api_key
+    return await request_json("GET", "https://services.nvd.nist.gov/rest/json/cves/2.0",
+        params={"keywordSearch": keyword, "resultsPerPage": results_per_page}, headers=headers)
