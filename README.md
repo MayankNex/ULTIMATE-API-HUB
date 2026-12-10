@@ -115,6 +115,9 @@ print(hub.github_user("torvalds"))
 | GET /api/x/search?q=python | X bearer token | Recent posts |
 | GET /api/spotify/search?q=lofi | Spotify client credentials | Catalog search |
 | POST /api/ai/generate | Gemini key | Text generation |
+| POST /api/ai/openai | OpenAI key | Responses API text generation |
+| POST /api/ai/huggingface?model=owner/model | Hugging Face token | Model inference |
+| GET /api/security/shodan/host/{ip} | Shodan key | Host information lookup |
 | GET /api/news?q=technology | NewsAPI key | News search |
 | GET /api/games/search?q=minecraft | RAWG key | Game search |
 | GET /api/security/virustotal/url?url=https://example.com | VirusTotal key | URL report lookup |
