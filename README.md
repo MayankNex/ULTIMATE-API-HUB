@@ -1,162 +1,172 @@
 # 🌐 ULTIMATE API HUB
 
-A curated directory of APIs, developer tools, and open-source integrations across AI, cybersecurity, social media, media downloading, gaming, finance, maps, weather, education, and more.
+A full-stack API dashboard and Python client for real public APIs and official provider integrations.
 
-> **Security first:** This repository does not publish private API keys. Use your own keys in environment variables. Never commit .env files, tokens, cookies, session IDs, or passwords.
+**Stack:** FastAPI backend · HTML/CSS/JavaScript dashboard · Python SDK · pytest tests.
 
-## Contents
+> API access is provider-controlled. Free endpoints work without keys. Other integrations require your own API keys, OAuth tokens, app approval, scopes, and/or paid plans. This project never bundles private credentials.
 
-- [Social Media & Platforms](#-social-media--platforms)
-- [Media Downloading](#-media-downloading)
-- [Free Fire & Gaming](#-free-fire--gaming)
-- [AI & Machine Learning](#-ai--machine-learning)
-- [Cybersecurity & Networking](#-cybersecurity--networking)
-- [Other API categories](#-other-api-categories)
-- [Using API keys safely](#-using-api-keys-safely)
-- [Contributing](#-contributing)
+## Features
 
-## 📱 Social Media & Platforms
+### Working without API keys
+- Open-Meteo current weather
+- Frankfurter currency rates
+- ipify public IP lookup
+- Open Library book search
+- GitHub public user profiles
+- JSONPlaceholder demo posts
 
-| Platform | Developer resource | Access |
-|---|---|---|
-| YouTube | https://developers.google.com/youtube/v3 | Official API; Google project/key and quota |
-| Instagram | https://developers.facebook.com/docs/instagram-platform/ | Official Meta API; permissions and eligible account required |
-| Facebook | https://developers.facebook.com/docs/graph-api/ | Official Meta API; access tokens and permissions |
-| TikTok | https://developers.tiktok.com/ | Official APIs; product-specific approval/scopes |
-| X | https://developer.x.com/en/docs | Official API; plan and access restrictions apply |
-| Reddit | https://www.reddit.com/dev/api/ | Official API; OAuth and current policy/limits apply |
-| Discord | https://discord.com/developers/docs/intro | Official API; bot token where applicable |
-| Telegram | https://core.telegram.org/bots/api | Official Bot API; bot token |
+### Working after adding your own provider credentials
+- YouTube video search
+- X recent post search
+- Spotify catalog search (client credentials)
+- Gemini text generation
+- NewsAPI search
+- RAWG game search
+- VirusTotal URL report lookup
+- AbuseIPDB IP reputation check
+- Instagram Graph profile
+- Facebook Graph profile
+- TikTok user profile (approved access token/scopes)
+- Reddit search (OAuth app)
+- Telegram bot identity
+- Discord bot identity
 
-Official platform APIs generally do **not** provide unrestricted downloading of arbitrary private or copyrighted media. Respect platform terms, privacy, copyright, and creator permissions.
+Provider APIs can change; check each provider's current documentation and eligibility before use. Meta/Instagram and TikTok integrations require approved app access and valid scopes. Some endpoints may be unavailable for personal accounts or in certain regions.
 
-## ⬇️ Media Downloading
+## Quick start
 
-| Project | What it does | Link |
-|---|---|---|
-| yt-dlp | Open-source command-line media downloader supporting many sites | https://github.com/yt-dlp/yt-dlp |
-| Cobalt | Open-source media downloader project; deployment/API availability depends on instance | https://github.com/imputnet/cobalt |
-| gallery-dl | Command-line downloader for supported image/gallery sites | https://github.com/mikf/gallery-dl |
-| lux | Fast and simple video downloader | https://github.com/iawia002/lux |
+Requirements: Python 3.10+.
 
-These are tools/projects, not guaranteed official APIs for every platform. Use only for content you own, have permission to download, or are otherwise legally allowed to save. Do not bypass DRM, paywalls, access controls, or private-account restrictions.
+### 1. Create and activate a virtual environment
 
-## 🎮 Free Fire & Gaming
+```bash
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS/Linux
+source .venv/bin/activate
+```
 
-### Free Fire
+### 2. Install dependencies
 
-Garena does not provide a generally available, public, documented player-lookup API for arbitrary UID queries. This repository therefore does **not** claim that unofficial UID lookup endpoints are official or guaranteed to work.
+```bash
+pip install -r backend/requirements.txt
+```
 
-Useful official starting points:
-- Garena: https://www.garena.com/
-- Free Fire: https://ff.garena.com/
-- Free Fire support: https://ffsupport.garena.com/
+### 3. Configure secrets
 
-Possible data modules to add only when a legitimate, documented source is found:
-- Public player profile/statistics (if officially supported in the relevant region)
-- Events and announcements
-- Esports/news
-- Leaderboards (official source required)
+Copy backend/.env.example to backend/.env. On Windows PowerShell:
 
-Avoid endpoints that request account passwords, OTPs, session cookies, or game login tokens. Never use APIs promising free diamonds, account access, or credential-based UID lookups.
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
 
-### Other gaming APIs
+On macOS/Linux:
 
-| API | Focus | Link |
-|---|---|---|
-| RAWG | Video game database | https://rawg.io/apidocs |
-| IGDB | Video game database | https://api-docs.igdb.com/ |
-| Steamworks Web API | Steam app/player data subject to access rules | https://partner.steamgames.com/doc/webapi |
-| Minecraft Services | Official Minecraft services documentation | https://learn.microsoft.com/en-us/minecraft/ |
+```bash
+cp backend/.env.example backend/.env
+```
 
-## 🤖 AI & Machine Learning
+Open backend/.env and add only the keys for providers you intend to use. **Never put secrets in frontend files, GitHub Pages, commits, screenshots, or public issues.** The backend reads secrets from environment variables. The .gitignore excludes .env files.
 
-| API / project | Focus | Link |
-|---|---|---|
-| Hugging Face | Models, inference and datasets | https://huggingface.co/docs |
-| Google Gemini | Generative AI | https://ai.google.dev/gemini-api/docs |
-| OpenAI | Models and platform API | https://platform.openai.com/docs |
-| Cohere | Language and retrieval APIs | https://docs.cohere.com/ |
-| Ollama | Run models locally | https://ollama.com/ |
+### 4. Start the API server
 
-## 🛡️ Cybersecurity & Networking
+```bash
+python backend/run.py
+```
 
-| API / project | Focus | Link |
-|---|---|---|
-| NVD | Vulnerability data | https://nvd.nist.gov/developers/vulnerabilities |
-| CISA KEV | Known exploited vulnerabilities catalog | https://www.cisa.gov/known-exploited-vulnerabilities-catalog |
-| URLhaus | Malicious URL intelligence | https://urlhaus.abuse.ch/api/ |
-| VirusTotal | File/URL threat intelligence; API limits apply | https://docs.virustotal.com/reference/overview |
-| AbuseIPDB | IP abuse reports; API key required | https://docs.abuseipdb.com/ |
-| Shodan | Internet-connected device search; API key/plan limits | https://developer.shodan.io/api |
-| ipify | Public IP address lookup | https://www.ipify.org/ |
+Open:
+- Dashboard: http://127.0.0.1:8000
+- Interactive API docs: http://127.0.0.1:8000/docs
+- Health: http://127.0.0.1:8000/health
+- Catalog: http://127.0.0.1:8000/api/catalog
 
-Use security APIs for defensive research, asset owners' systems, and authorized testing only.
+### 5. Run tests
 
-## 🌦️ Other API Categories
+```bash
+pytest
+```
 
-| Category | API / resource | Link |
-|---|---|---|
-| Weather | Open-Meteo | https://open-meteo.com/en/docs |
-| Maps | OpenStreetMap | https://wiki.openstreetmap.org/wiki/API |
-| Maps | Mapbox | https://docs.mapbox.com/api/ |
-| Finance | Frankfurter currency rates | https://www.frankfurter.app/docs/ |
-| News | NewsAPI | https://newsapi.org/docs |
-| Music | Spotify Web API | https://developer.spotify.com/documentation/web-api |
-| Books | Open Library | https://openlibrary.org/developers/api |
-| Education | Open Trivia DB | https://opentdb.com/api_config.php |
-| Developer tools | GitHub REST API | https://docs.github.com/en/rest |
-| Developer tools | JSONPlaceholder | https://jsonplaceholder.typicode.com/ |
+Tests validate health, catalog shape, input validation and missing-key behavior. Provider calls require internet access and are not run in unit tests.
 
-## 🔐 Using API keys safely
-
-1. Copy .env.example to .env.
-2. Add your own credentials to .env.
-3. Keep .env out of Git. This repository includes it in .gitignore.
-4. Read each provider's pricing, quota, and terms before use.
-5. Rotate any key that is accidentally exposed.
-
-Example (Python):
+## Python SDK
 
 ```python
-import os
-from dotenv import load_dotenv
+from sdk.ultimate_api_hub import APIHub
 
-load_dotenv()
-api_key = os.getenv("EXAMPLE_API_KEY")
-
-if not api_key:
-    raise RuntimeError("Set EXAMPLE_API_KEY in your local .env file")
+hub = APIHub("http://127.0.0.1:8000")
+print(hub.currency("USD", "INR"))
+print(hub.weather(25.5941, 85.1376))
+print(hub.github_user("torvalds"))
 ```
 
-Install dotenv with pip install python-dotenv.
+## API endpoints
 
-## 📂 Repository layout
+| Endpoint | Auth | Description |
+|---|---|---|
+| GET /api/weather?latitude=25.59&longitude=85.13 | None | Current weather |
+| GET /api/currency?base=USD&symbols=INR | None | Exchange rates |
+| GET /api/ip | None | Server outbound IP |
+| GET /api/books?q=python | None | Book search |
+| GET /api/github/user/{username} | None for public profiles | GitHub profile |
+| GET /api/demo/posts | None | Demo posts |
+| GET /api/youtube/search?q=python | YouTube key | Video search |
+| GET /api/x/search?q=python | X bearer token | Recent posts |
+| GET /api/spotify/search?q=lofi | Spotify client credentials | Catalog search |
+| POST /api/ai/generate | Gemini key | Text generation |
+| GET /api/news?q=technology | NewsAPI key | News search |
+| GET /api/games/search?q=minecraft | RAWG key | Game search |
+| GET /api/security/virustotal/url?url=https://example.com | VirusTotal key | URL report lookup |
+| GET /api/security/abuseipdb/check?ip=8.8.8.8 | AbuseIPDB key | IP reputation |
+| GET /api/instagram/me | Meta token + IG user ID | Instagram account profile |
+| GET /api/facebook/me | Meta token | Facebook profile |
+| GET /api/tiktok/me | TikTok token/scopes | TikTok user profile |
+| GET /api/reddit/search?q=python | Reddit OAuth app | Reddit search |
+| GET /api/telegram/me | Telegram bot token | Bot identity |
+| GET /api/discord/me | Discord bot token | Bot identity |
+
+## Security model
+
+- Keys stay server-side in backend/.env; frontend never receives them.
+- No API key is hard-coded in source.
+- CORS defaults to local development origins; set CORS_ORIGINS for your deployment.
+- Inputs are validated and upstream requests have timeouts.
+- Upstream error bodies are not forwarded to clients.
+- No arbitrary URL proxy or public downloader endpoint is exposed (SSRF and access-control risk).
+- Do not expose this development server publicly without adding authentication, rate limiting, HTTPS, logging controls, and deployment hardening.
+
+## Media downloaders and Free Fire
+
+Tools such as yt-dlp, Cobalt and gallery-dl are independent projects, not universal official APIs. Use them locally only for content you own or are authorized to download; respect copyright, platform terms and DRM. This service does not bypass private-account access or DRM.
+
+Garena does not document a generally available public Free Fire UID lookup API in this starter project. We do not fabricate endpoints or ask for game passwords, OTPs, cookies or login tokens.
+
+## Provider documentation
+
+- YouTube: https://developers.google.com/youtube/v3
+- Meta/Instagram: https://developers.facebook.com/docs/instagram-platform/
+- TikTok: https://developers.tiktok.com/
+- X: https://developer.x.com/en/docs
+- Reddit: https://www.reddit.com/dev/api/
+- Discord: https://discord.com/developers/docs/intro
+- Telegram: https://core.telegram.org/bots/api
+- Spotify: https://developer.spotify.com/documentation/web-api
+- Gemini: https://ai.google.dev/gemini-api/docs
+- VirusTotal: https://docs.virustotal.com/reference/overview
+- AbuseIPDB: https://docs.abuseipdb.com/
+
+## Project structure
 
 ```text
-ULTIMATE-API-HUB/
-├── README.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── .gitignore
-├── .env.example
-├── api-database/
-│   └── apis.json
-├── categories/
-│   ├── ai-ml/
-│   ├── cybersecurity/
-│   ├── social-media/
-│   ├── media-downloading/
-│   └── gaming/
-└── examples/
-    └── python/
+backend/       FastAPI service, requirements, environment template
+frontend/      Browser dashboard
+sdk/           Python client
+tests/         Automated tests
+api-database/  API catalog data
+categories/    Provider reference notes
 ```
 
-## 🤝 Contributing
+## License
 
-See CONTRIBUTING.md. Please submit only legitimate, documented APIs and clearly label unofficial/community-maintained projects.
-
-## ⚠️ Disclaimer
-
-This is a community-curated learning directory, not an endorsement of every listed service. Availability, pricing, permissions, and terms can change. Verify details with the provider before integrating.
+MIT. See LICENSE.
