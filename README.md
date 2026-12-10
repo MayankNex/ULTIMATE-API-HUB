@@ -92,7 +92,44 @@ pytest
 
 Tests validate health, catalog shape, input validation and missing-key behavior. Provider calls require internet access and are not run in unit tests.
 
-## Dashboard v2.0\n\n- Search the integration catalog and filter by Social, AI, Cybersecurity, and Other.\n- Configuration status labels distinguish free/no-key integrations, missing credentials, and configured credentials. This is **not** a live uptime monitor and does not verify that upstream calls will succeed.\n- The playground selects from a fixed list of this project's endpoints; it does not fetch arbitrary URLs.\n\n## Python SDK
+## Dashboard v2.0\n\n- Search the integration catalog and filter by Social, AI, Cybersecurity, and Other.\n- Configuration status labels distinguish free/no-key integrations, missing credentials, and configured credentials. This is **not** a live uptime monitor and does not verify that upstream calls will succeed.\n- The playground selects from a fixed list of this project's endpoints; it does not fetch arbitrary URLs.\n\n## Use from any device
+
+The API runs on a **server**, so Android, iPhone/iPad, Windows, macOS, Linux, tablets and browser-based clients all call the same HTTPS API URL. You do not need to install the backend separately on every device.
+
+### Local network testing (same Wi-Fi)
+
+1. Start the backend on the computer with `python backend/run.py`.
+2. Find that computer's private LAN IP address (for example, `192.168.1.20`).
+3. On another device connected to the same Wi-Fi, open `http://192.168.1.20:8000`.
+4. If the page does not open, allow Python/Uvicorn through the computer firewall for private networks and confirm both devices are on the same Wi-Fi.
+5. The dashboard automatically uses the server address it was opened from. If you host the dashboard separately, enter the backend's reachable URL in **Backend URL**.
+
+Do not use `127.0.0.1` or `localhost` on a phone to reach a backend running on your computer: those addresses point to the phone itself.
+
+### Internet access
+
+For access outside your home Wi-Fi, deploy the backend to a public Python host or VPS and put it behind HTTPS. Then open that same HTTPS dashboard/API URL on each device. Keep provider keys only in the server's environment variables. Never expose the development server directly to the public internet.
+
+### CORS
+
+For a single-host deployment where the dashboard and API share the same origin, no extra CORS setup is needed. For a separately hosted frontend, set `CORS_ORIGINS` to its exact origin(s), comma-separated, for example:
+
+```env
+CORS_ORIGINS=https://your-frontend.example,https://www.your-frontend.example
+```
+
+`CORS_ORIGINS=*` is convenient for testing public, non-cookie API clients, but restrict it to trusted frontend origins for production. CORS is a browser rule; native mobile apps and command-line clients are not restricted by browser CORS.
+
+### Device compatibility
+
+- Android / iPhone / iPad: open the hosted HTTPS dashboard in a modern browser.
+- Windows / macOS / Linux: use any modern browser or call the REST endpoints from your app.
+- Android TV / other smart TVs: use the built-in browser if it supports modern JavaScript; some TV browsers may be limited.
+- Any programming language/device: call the documented HTTP endpoints. Network reachability and provider permissions still apply.
+
+This is a responsive web dashboard and REST API, not a native Android APK or iOS app. A device can reach it only while the server is running and reachable over the network.
+
+## Python SDK
 
 ```python
 from sdk.ultimate_api_hub import APIHub
